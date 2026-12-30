@@ -9,7 +9,7 @@ services:
     name: papertrail-ops
     runtime: node
     plan: free
-    buildCommand: npm ci && npx prisma generate && npx prisma db push && npm run db:seed && npm run build
+    buildCommand: npm ci --include=dev && npx prisma generate && npx prisma db push && npm run db:seed && npm run build
     startCommand: npm run start
     healthCheckPath: /status
     envVars:
